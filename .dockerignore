@@ -1,0 +1,11 @@
+.vscode
+.mypy_cache
+.pytest_cache
+.env
+.coverage
+.tox
+.cache
+.git
+coverage.xml
+htmlcov/
+dist
