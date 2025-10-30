@@ -87,9 +87,6 @@ class XExtractParser(IParser):
         parsed_result = self.parse_autocompletions_to_dict(page_html)
         return Autocompletions(**parsed_result)
 
-    def parse_autocompletions_to_dict(self, page_html: str) -> dict:
-        return autocompletions_schema.parse(page_html)
-
 
 def is_featured(classname):
     return "featured" in classname
