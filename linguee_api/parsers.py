@@ -108,8 +108,6 @@ def normalize_example(text):
 
 
 def parse_audio_links(text: Optional[str]) -> List[Dict[str, str]]:
-    if not text:
-        return []
 
     chunks = [chunk.strip('");') for chunk in text.split(",")]
     if not chunks:
