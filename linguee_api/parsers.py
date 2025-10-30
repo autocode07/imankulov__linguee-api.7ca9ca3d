@@ -83,9 +83,9 @@ class XExtractParser(IParser):
     def parse_search_result_to_dict(self, page_html: str) -> dict:
         return search_result_schema.parse(page_html)
 
-    def parse_autocompletions(self, page_html: str) -> AutocompletionsOrError:
-        parsed_result = self.parse_autocompletions_to_dict(page_html)
-        return Autocompletions(**parsed_result)
+    def parse_autocompletions(self, page_html: str) ->AutocompletionsOrError:
+        """TODO: Implement this function"""
+        pass
 
     def parse_autocompletions_to_dict(self, page_html: str) -> dict:
         return autocompletions_schema.parse(page_html)

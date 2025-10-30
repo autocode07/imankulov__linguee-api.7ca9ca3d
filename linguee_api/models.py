@@ -8,9 +8,9 @@ from linguee_api.parser_utils import remove_round_brackets_and_split_by_commas
 
 
 class FollowCorrections(Enum):
-    ALWAYS = "always"
-    NEVER = "never"
-    ON_EMPTY_TRANSLATIONS = "on_empty_translations"
+    ALWAYS = 'always'
+    NEVER = 'never'
+    ON_EMPTY_TRANSLATIONS = 'on_empty_translations'
 
 
 class AudioLink(BaseModel):
