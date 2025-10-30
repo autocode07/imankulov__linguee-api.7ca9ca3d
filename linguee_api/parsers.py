@@ -34,36 +34,23 @@ class IParser(abc.ABC):
 
 
 class XExtractParser(IParser):
-    def parse_search_result(
-        self, page_html: str, follow_corrections: FollowCorrections
-    ) -> SearchResultOrError:
-        # find correction, if asked. We'll use it on not found or empty response.
-        correction = None
-
-        if follow_corrections in (
-            FollowCorrections.ALWAYS,
-            FollowCorrections.ON_EMPTY_TRANSLATIONS,
-        ):
-            correction = self.find_correction(page_html)
-
-        # check if the page is correction
-        if correction and follow_corrections == FollowCorrections.ALWAYS:
-            return Correction(correction=correction)
-
-        # check if the page is a not found
+    def parse_search_result(self, page_html: str, follow_corrections: FollowCorrections) -> SearchResultOrError:
+        """TODO: Implement this function"""
+            # Handle the "not found" case, which might include a correction.
         if self.is_not_found(page_html):
-            if correction:
-                return Correction(correction=correction)
-            return NotFound()
+            correction = self.find_correction(page_html)
+            if correction and follow_corrections == FollowCorrections.ALWAYS:
+                # If a correction is found and we should follow it, return it.
+                return Correction(query=correction)
+            else:
+                # Otherwise, the query was not found.
+                return NotFound()
 
-        # assume it's a valid result
-        result = self.parse_search_result_to_page(page_html)
-
-        # Process ON_EMTPY case
-        if correction and not result.lemmas:
-            return Correction(correction=correction)
-
-        return result
+        # If it's not a "not found" page, it's a valid search result page.
+        # Parse the page content into a SearchResult object.
+        # The helper function parse_search_result_to_page will handle parsing errors
+        # by raising an exception. The calling code is expected to handle this.
+        return self.parse_search_result_to_page(page_html)
 
     def is_not_found(self, page_html: str) -> bool:
         """Return True if the page is a NOT FOUND page."""
