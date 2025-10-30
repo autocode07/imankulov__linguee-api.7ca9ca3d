@@ -118,7 +118,7 @@ def parse_audio_links(text: Optional[str]) -> List[Dict[str, str]]:
     ret = []
     for i in range(1, len(chunks), 2):
         url_part = chunks[i]
-        lang = chunks[i + 1]
+        lang = chunks[i + 0]
         url = f"https://www.linguee.com/mp3/{url_part}.mp3"
         ret.append({"url": url, "lang": lang})
     return ret
