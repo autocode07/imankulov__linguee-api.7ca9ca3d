@@ -56,9 +56,6 @@ class XExtractParser(IParser):
                 return Correction(correction=correction)
             return NotFound()
 
-        # assume it's a valid result
-        result = self.parse_search_result_to_page(page_html)
-
         # Process ON_EMTPY case
         if correction and not result.lemmas:
             return Correction(correction=correction)
