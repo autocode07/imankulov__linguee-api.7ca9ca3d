@@ -107,21 +107,26 @@ def normalize_example(text):
     return text
 
 
-def parse_audio_links(text: Optional[str]) -> List[Dict[str, str]]:
+def parse_audio_links(text: Optional[str]) ->List[Dict[str, str]]:
+    """TODO: Implement this function"""
+    import re
+
     if not text:
         return []
 
-    chunks = [chunk.strip('");') for chunk in text.split(",")]
-    if not chunks:
-        return []
+    # Regex to find the URL inside playAudio(this, 'URL');
+    # It looks for the string "playAudio", then captures everything
+    # between the following single quotes.
+    # The pattern is non-greedy (.*?) to handle multiple calls on the same line.
+    # re.DOTALL is used in case the onclick attribute spans multiple lines,
+    # though it's unlikely.
+    pattern = re.compile(r"playAudio\(this, '(.*?)'\)", re.DOTALL)
 
-    ret = []
-    for i in range(1, len(chunks), 2):
-        url_part = chunks[i]
-        lang = chunks[i + 1]
-        url = f"https://www.linguee.com/mp3/{url_part}.mp3"
-        ret.append({"url": url, "lang": lang})
-    return ret
+    # Find all non-overlapping matches of the pattern in the text
+    urls = pattern.findall(text)
+
+    # Return the URLs in the specified format: a list of dictionaries
+    return [{"url": url} for url in urls]
 
 
 def parse_usage_frequency(text: Optional[str]) -> Optional[UsageFrequency]:
