@@ -160,7 +160,6 @@ class NotFound(BaseModel):
 
 class ParseError(BaseModel):
     """Unexpected parsing error. Don't know what to do."""
-
     message: str
 
 
