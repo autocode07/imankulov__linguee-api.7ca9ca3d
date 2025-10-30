@@ -34,6 +34,10 @@ class IParser(abc.ABC):
 
 
 class XExtractParser(IParser):
+
+    def parse_search_result_to_page(self, page_html: str) -> SearchResult:
+        parsed_result = self.parse_search_result_to_dict(page_html)
+        return SearchResult(**parsed_result)
     def parse_search_result(
         self, page_html: str, follow_corrections: FollowCorrections
     ) -> SearchResultOrError:
@@ -65,20 +69,12 @@ class XExtractParser(IParser):
 
         return result
 
-    def is_not_found(self, page_html: str) -> bool:
-        """Return True if the page is a NOT FOUND page."""
-        return String(css="h1.noresults").parse(page_html) != []
-
     def find_correction(self, page_html: str) -> Optional[str]:
         """Find the correction for a NOT FOUND page."""
         corrections = String(css="span.corrected").parse(page_html)
         if corrections:
             return corrections[0]
         return None
-
-    def parse_search_result_to_page(self, page_html: str) -> SearchResult:
-        parsed_result = self.parse_search_result_to_dict(page_html)
-        return SearchResult(**parsed_result)
 
     def parse_search_result_to_dict(self, page_html: str) -> dict:
         return search_result_schema.parse(page_html)
@@ -89,6 +85,10 @@ class XExtractParser(IParser):
 
     def parse_autocompletions_to_dict(self, page_html: str) -> dict:
         return autocompletions_schema.parse(page_html)
+
+    def is_not_found(self, page_html: str) -> bool:
+        """Return True if the page is a NOT FOUND page."""
+        return String(css="h1.noresults").parse(page_html) != []
 
 
 def is_featured(classname):
