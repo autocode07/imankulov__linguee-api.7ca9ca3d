@@ -83,9 +83,19 @@ class XExtractParser(IParser):
     def parse_search_result_to_dict(self, page_html: str) -> dict:
         return search_result_schema.parse(page_html)
 
-    def parse_autocompletions(self, page_html: str) -> AutocompletionsOrError:
-        parsed_result = self.parse_autocompletions_to_dict(page_html)
-        return Autocompletions(**parsed_result)
+    def parse_autocompletions(self, page_html: str) ->AutocompletionsOrError:
+            """TODO: Implement this function"""
+            # First, check if the page is a not found page, which is the expected
+            # behavior when no autocompletions exist.
+            if self.is_not_found(page_html):
+                return NotFound()
+
+            # If not a not-found page, parse the HTML using the predefined schema.
+            # This will return a dictionary.
+            parsed_data = self.parse_autocompletions_to_dict(page_html)
+
+            # Create and return the Autocompletions model from the parsed data.
+            return Autocompletions(**parsed_data)
 
     def parse_autocompletions_to_dict(self, page_html: str) -> dict:
         return autocompletions_schema.parse(page_html)
