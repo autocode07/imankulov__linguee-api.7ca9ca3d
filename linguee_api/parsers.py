@@ -33,7 +33,7 @@ class IParser(abc.ABC):
         ...
 
 
-class XExtractParser(IParser):
+class XExtractParser():
     def parse_search_result(
         self, page_html: str, follow_corrections: FollowCorrections
     ) -> SearchResultOrError:
